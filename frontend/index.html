@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TraceURL helps you inspect a link before opening it.">
+  <meta name="theme-color" content="#111112">
+
+  <title>TraceURL — Look before you land</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111112'/%3E%3Cpath d='M20 5 12 27' stroke='%23EDEDEA' stroke-width='3'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#url-input">Skip to link checker</a>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="#scanner" class="wordmark" aria-label="TraceURL home">
+      <span>Trace</span>
+      <span class="wordmark-slash" aria-hidden="true"></span>
+      <span class="wordmark-url">URL</span>
+    </a>
+
+    <nav aria-label="Main">
+      <a href="#scanner">Check</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Main Scanner -->
+    <section class="workspace" id="scanner">
+
+      <div class="intake">
+        <div class="intake-inner">
+
+          <h1>Look before<br>you land.</h1>
+
+          <p class="lede">
+            Paste a link to see how a browser reads it, without opening it.
+          </p>
+
+          <form id="scan-form" class="scan-form" novalidate>
+
+            <label for="url-input">Link to check</label>
+
+            <div class="field">
+
+              <input
+                type="text"
+                id="url-input"
+                inputmode="url"
+                placeholder="https://example.com/path"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                maxlength="2048"
+                aria-describedby="input-error input-note"
+              >
+
+              <button
+                type="button"
+                id="paste-button"
+                class="text-button"
+                hidden
+              >
+                Paste
+              </button>
+
+              <button
+                type="button"
+                id="clear-button"
+                class="text-button"
+                hidden
+              >
+                Clear
+              </button>
+
+            </div>
+
+            <p
+              id="input-error"
+              class="input-error"
+              aria-live="polite"
+            ></p>
+
+            <button type="submit" id="scan-button">
+              Check link
+            </button>
+
+          </form>
+
+          <p id="input-note" class="note">
+            Your link is sent to TraceURL's backend for analysis.
+            TraceURL does not open the submitted URL.
+          </p>
+
+        </div>
+      </div>
+
+      <!-- Analysis Report -->
+      <div class="report">
+
+        <div id="scan-result" class="scan-result"></div>
+
+        <p
+          id="announcer"
+          class="sr-only"
+          role="status"
+        ></p>
+
+      </div>
+
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+
+      <h2>How it works</h2>
+
+      <ol class="rows">
+
+        <li>
+          <h3>Paste</h3>
+          <p>
+            Add a link from an email, message or QR code.
+            Don't open it first.
+          </p>
+        </li>
+
+        <li>
+          <h3>Read</h3>
+          <p>
+            Your browser splits the address into its parts,
+            and TraceURL explains each one.
+          </p>
+        </li>
+
+        <li>
+          <h3>Decide</h3>
+          <p>
+            If anything is unexpected, reach the service
+            through your own bookmark instead.
+          </p>
+        </li>
+
+      </ol>
+
+    </section>
+
+    <!-- Current Capabilities -->
+    <section class="section">
+
+      <h2>Where TraceURL stands</h2>
+
+      <dl class="rows">
+
+        <div>
+          <dt>Address reading</dt>
+          <dd>
+            <strong>Available.</strong>
+            Connection type, host, encoded characters,
+            sign-in text, port and path.
+          </dd>
+        </div>
+
+        <div>
+          <dt>Threat intelligence</dt>
+          <dd>
+            <strong>Not yet available.</strong>
+            No link is compared against lists of known malicious sites.
+          </dd>
+        </div>
+
+        <div>
+          <dt>Risk scoring</dt>
+          <dd>
+            <strong>Not yet available.</strong>
+            TraceURL does not currently determine whether a link is safe.
+          </dd>
+        </div>
+
+      </dl>
+
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+
+      <h2>About</h2>
+
+      <p class="statement">
+        A link can say one thing and do another.
+        TraceURL is being built to help you tell the difference
+        before you click.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <span class="wordmark" aria-label="TraceURL" role="img">
+      <span>Trace</span>
+      <span class="wordmark-slash"></span>
+      <span class="wordmark-url">URL</span>
+    </span>
+
+    <p>Look before you land.</p>
+
+    <p>© 2026 TraceURL. Educational project.</p>
+
+  </footer>
+
+  <!-- Empty Report Template -->
+  <template id="empty-template">
+
+    <div class="state">
+
+      <p class="kicker">Report</p>
+
+      <h2>Nothing to read yet.</h2>
+
+      <p class="muted">
+        After you check a link, this panel shows:
+      </p>
+
+      <ul class="outline">
+        <li>Connection</li>
+        <li>Host name</li>
+        <li>Anything unusual in the address</li>
+        <li>Path and query</li>
+      </ul>
+
+    </div>
+
+  </template>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
